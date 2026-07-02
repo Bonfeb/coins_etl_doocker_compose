@@ -1,0 +1,10 @@
+services:
+  etl:
+    build: .
+    container_name: coinpaprika_etl
+    env_file:
+      - .env
+    volumes:
+      - ./logs:/app/logs
+    command: python /app/main.py
+    restart: unless-stopped
